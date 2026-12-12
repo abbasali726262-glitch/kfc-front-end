@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crispy Bite – Fried Chicken, Burgers & More</title>
+<meta name="description" content="Crispy Bite: hand-breaded fried chicken, zinger burgers and family deals, delivered hot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#D6141E;--red-d:#a80e17;--ink:#1c1412;--cream:#FFF3DF;--cream-d:#F6E4C4;--white:#fff;--muted:#6f625c;--r:22px;--sh:0 14px 34px rgba(60,20,10,.14);--disp:'Anton',Impact,sans-serif;--body:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--body);color:var(--ink);background:var(--cream);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{width:min(1180px,92%);margin:auto}
+.sr{position:absolute;left:-9999px}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1;text-transform:uppercase;letter-spacing:.01em}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 30px;border-radius:999px;font-weight:700;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.22)}
+.btn:active{transform:translateY(0)}
+.btn.sm{padding:9px 20px}.btn.full{width:100%}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-d)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-cream{background:var(--cream);color:var(--red)}
+.btn-ghost{border:2px solid var(--cream);color:var(--cream)}.btn-ghost:hover{background:var(--cream);color:var(--red)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,243,223,.94);backdrop-filter:blur(10px);transition:box-shadow .3s}
+.nav.scrolled{box-shadow:0 6px 22px rgba(60,20,10,.14)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-size:1.5rem;text-transform:uppercase}
+.logo b{color:var(--red);font-weight:400}.logo.light b{color:#ffb3b6}
+.logo-mark{display:grid;place-items:center;width:42px;height:42px;background:var(--red);color:#fff;border-radius:12px 12px 12px 4px;transform:rotate(-6deg);font-size:1.1rem}
+.links{display:flex;gap:30px;font-weight:500}
+.links a{position:relative;padding:4px 0}
+.links a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:3px;background:var(--red);transition:width .25s}
+.links a:hover::after,.links a.active::after{width:100%}
+.nav-act{display:flex;align-items:center;gap:12px}
+.icon-btn{position:relative;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;transition:background .2s}
+.icon-btn:hover{background:var(--cream-d)}
+.badge{position:absolute;top:2px;right:0;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--red);color:#fff;font-size:.72rem;font-weight:700;display:grid;place-items:center;transition:transform .25s}
+.badge.pop{transform:scale(1.4)}
+.burger{display:none;width:44px;height:44px;flex-direction:column;justify-content:center;gap:5px;align-items:center}
+.burger span{width:24px;height:3px;background:var(--ink);border-radius:2px;transition:.3s}
+.burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;background:var(--red);color:var(--cream);overflow:hidden;padding:70px 0 110px;clip-path:ellipse(120% 100% at 50% 0)}
+.blob{position:absolute;border-radius:50%;background:rgba(255,255,255,.07);animation:drift 14s ease-in-out infinite alternate}
+.b1{width:420px;height:420px;top:-120px;left:-100px}.b2{width:300px;height:300px;bottom:-80px;right:30%;animation-delay:-6s}
+@keyframes drift{to{transform:translate(40px,30px) scale(1.1)}}
+.hero-in{position:relative;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px}
+.pill{display:inline-block;background:var(--ink);color:var(--cream);padding:6px 16px;border-radius:999px;font-size:.85rem;font-weight:700}
+.hero h1{font-size:clamp(3.4rem,8.5vw,7rem);margin:20px 0}
+.hero h1 span{color:var(--ink);display:inline-block;transform:rotate(-3deg);background:var(--cream);padding:0 14px;border-radius:12px;color:var(--red)}
+.lead{max-width:480px;font-size:1.12rem;opacity:.95}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0}
+.stats{display:flex;flex-wrap:wrap;gap:28px;list-style:none;font-size:.9rem}
+.stats b{display:block;font-family:var(--disp);font-weight:400;font-size:1.7rem}
+.hero-copy>*{animation:rise .8s both}
+.hero-copy>*:nth-child(2){animation-delay:.1s}.hero-copy>*:nth-child(3){animation-delay:.2s}.hero-copy>*:nth-child(4){animation-delay:.3s}.hero-copy>*:nth-child(5){animation-delay:.4s}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.hero-art{position:relative;display:grid;place-items:center;animation:pop 1s .2s both cubic-bezier(.2,1.3,.4,1)}
+@keyframes pop{from{opacity:0;transform:scale(.7) rotate(-12deg)}}
+.plate{width:min(420px,80vw);aspect-ratio:1;border-radius:50%;background:var(--cream);display:grid;place-items:center;box-shadow:0 0 0 14px rgba(255,255,255,.18),0 30px 60px rgba(0,0,0,.3)}
+.big{font-size:clamp(9rem,22vw,15rem);animation:bob 4s ease-in-out infinite;filter:drop-shadow(0 18px 14px rgba(0,0,0,.25))}
+@keyframes bob{50%{transform:translateY(-14px) rotate(4deg)}}
+.float{position:absolute;font-size:3.4rem;animation:bob 5s ease-in-out infinite}
+.f1{top:2%;left:2%}.f2{bottom:6%;left:0;animation-delay:-1.5s}.f3{top:8%;right:2%;animation-delay:-3s}
+.sticker{position:absolute;bottom:2%;right:0;background:var(--ink);color:var(--cream);padding:14px 20px;border-radius:50%;width:130px;height:130px;display:grid;place-content:center;text-align:center;font-family:var(--disp);font-size:1.35rem;transform:rotate(10deg);box-shadow:var(--sh)}
+.sticker small{font-family:var(--body);font-size:.72rem}
+
+/* sections */
+.section{padding:90px 0}
+.head{text-align:center;margin-bottom:40px}
+.head h2,.about h2,.news h2{font-size:clamp(2.4rem,5vw,3.8rem)}
+.head p{color:var(--muted);margin-top:10px}
+.head.light p{color:var(--cream-d)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+
+/* menu */
+.tools{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;margin-bottom:34px}
+.filters{display:flex;flex-wrap:wrap;gap:10px}
+.chip{padding:9px 20px;border-radius:999px;background:var(--white);font-weight:700;border:2px solid transparent;transition:.2s}
+.chip:hover{border-color:var(--red)}
+.chip.active{background:var(--red);color:#fff}
+.search input{width:min(280px,100%);padding:12px 20px;border-radius:999px;border:2px solid var(--cream-d);background:var(--white);font:inherit}
+.search input:focus{outline:none;border-color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px}
+.card{background:var(--white);border-radius:var(--r);overflow:hidden;box-shadow:0 4px 14px rgba(60,20,10,.08);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-8px);box-shadow:var(--sh)}
+.pic{height:180px;display:grid;place-items:center;overflow:hidden;background:var(--cream-d)}
+.pic span{font-size:5.6rem;transition:transform .45s}
+.card:hover .pic span{transform:scale(1.18) rotate(-6deg)}
+.card-b{padding:20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:1.5rem}.card p{color:var(--muted);font-size:.93rem;flex:1}
+.buy{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.price{font-weight:700;font-size:1.15rem;color:var(--red)}
+.add{background:var(--ink);color:#fff;padding:9px 18px;border-radius:999px;font-weight:700;font-size:.9rem;transition:.2s}
+.add:hover{background:var(--red);transform:scale(1.06)}
+.empty{text-align:center;padding:40px;color:var(--muted)}
+
+/* deals */
+.deals{background:var(--ink);color:var(--cream)}
+.deal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.deal{position:relative;background:var(--red);border-radius:var(--r);padding:30px 24px 24px;overflow:hidden;transition:transform .3s}
+.deal:nth-child(even){background:var(--cream);color:var(--ink)}
+.deal:hover{transform:translateY(-8px) rotate(-1deg)}
+.deal .em{font-size:5rem;display:block;margin:6px 0;transition:transform .4s}.deal:hover .em{transform:scale(1.15)}
+.off{position:absolute;top:16px;right:16px;background:var(--ink);color:var(--cream);font-weight:700;padding:6px 14px;border-radius:999px;font-size:.85rem}
+.deal:nth-child(even) .off{background:var(--red)}
+.deal h3{font-size:1.8rem}.deal p{font-size:.92rem;opacity:.9;margin:6px 0 14px}
+.now{font-family:var(--disp);font-size:2rem}.was{text-decoration:line-through;opacity:.7;margin-left:8px}
+.deal .add{display:block;margin-top:14px;width:100%;background:var(--cream);color:var(--red);padding:12px}
+.deal:nth-child(even) .add{background:var(--ink);color:#fff}
+
+/* why */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}
+.why{background:var(--white);padding:28px 22px;border-radius:var(--r);border-bottom:6px solid var(--red);transition:transform .3s}
+.why:hover{transform:translateY(-6px)}
+.why span{display:grid;place-items:center;width:62px;height:62px;border-radius:18px;background:var(--cream);font-size:2rem;margin-bottom:14px}
+.why h3{font-size:1.4rem;margin-bottom:8px}.why p{color:var(--muted);font-size:.93rem}
+
+/* about */
+.about{background:var(--cream-d)}
+.about-in{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:center}
+.about-art{position:relative;display:grid;place-items:center}
+.ring{width:min(380px,80vw);aspect-ratio:1;border-radius:50% 50% 50% 8%;background:var(--red);display:grid;place-items:center;font-size:9rem;transform:rotate(-4deg);box-shadow:var(--sh);overflow:hidden}
+.tag{position:absolute;bottom:6%;right:8%;background:var(--ink);color:var(--cream);padding:10px 20px;border-radius:12px;font-family:var(--disp);font-size:1.3rem;transform:rotate(6deg)}
+.about h2{margin-bottom:18px}.about p{margin-bottom:16px;color:#4a3d37;max-width:520px}
+
+/* reviews */
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px}
+.rev{background:var(--white);padding:28px;border-radius:var(--r);box-shadow:0 4px 14px rgba(60,20,10,.08);transition:transform .3s}
+.rev:hover{transform:translateY(-6px)}
+.rev:nth-child(2){background:var(--red);color:#fff}
+.stars{color:#f5a623;letter-spacing:3px;font-size:1.2rem}.rev:nth-child(2) .stars{color:#ffd37a}
+.rev p{margin:12px 0 18px}.rev footer{font-weight:700}
+
+/* newsletter */
+.news{background:var(--red);color:var(--cream);padding:70px 0}
+.news-in{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.news p{margin-top:10px;opacity:.92}
+.nf{display:flex;gap:10px;background:var(--cream);padding:7px;border-radius:999px}
+.nf input{flex:1;min-width:0;border:0;background:none;padding:0 18px;font:inherit;color:var(--ink)}.nf input:focus{outline:none}
+.msg{min-height:1.6em;margin:10px 0 0 14px;font-weight:700}
+.msg.err{color:#ffe08a}
+
+/* footer */
+.footer{background:var(--ink);color:var(--cream-d);padding:70px 0 0}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1.2fr 1.2fr;gap:36px}
+.footer .logo{color:var(--cream);margin-bottom:14px}
+.footer h4{font-family:var(--disp);font-weight:400;font-size:1.3rem;color:#fff;margin-bottom:14px;text-transform:uppercase}
+.footer p,.footer a{display:block;font-size:.93rem;margin-bottom:8px}
+.footer a:hover{color:#fff;text-decoration:underline}
+.social{display:flex;gap:10px;margin-top:16px}
+.social a{width:40px;height:40px;border-radius:50%;background:#34261f;display:grid;place-items:center;font-weight:700;text-transform:uppercase;font-size:.8rem;margin:0;transition:.2s}
+.social a:hover{background:var(--red);transform:translateY(-3px);text-decoration:none}
+.copy{margin-top:50px;border-top:1px solid #3a2c26;padding:22px 4%;text-align:center;font-size:.85rem}
+
+/* cart */
+.overlay{position:fixed;inset:0;background:rgba(20,10,8,.55);opacity:0;visibility:hidden;transition:.3s;z-index:80}
+.overlay.show{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--white);z-index:90;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.drawer.open{transform:none}
+.d-head{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--cream-d)}
+.d-head h3{font-size:1.8rem}.icon-btn.dark:hover{background:var(--cream)}
+.d-body{flex:1;overflow-y:auto;padding:14px 22px}
+.c-empty{text-align:center;color:var(--muted);padding:60px 10px}.c-empty span{font-size:3.4rem;display:block}
+.ci{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--cream)}
+.ci .em{font-size:2.2rem;background:var(--cream);border-radius:14px;display:grid;place-items:center;height:56px}
+.ci h4{font-size:.98rem}.ci small{color:var(--red);font-weight:700}
+.qty{display:inline-flex;align-items:center;gap:8px;margin-top:6px}
+.qty button{width:28px;height:28px;border-radius:50%;background:var(--cream-d);font-weight:700}
+.qty button:hover{background:var(--red);color:#fff}
+.rm{color:var(--muted);font-size:.8rem;text-decoration:underline}.rm:hover{color:var(--red)}
+.d-foot{padding:20px 22px;border-top:1px solid var(--cream-d);background:var(--cream)}
+.row{display:flex;justify-content:space-between;margin-bottom:6px}
+.row.total{font-size:1.25rem;margin:10px 0 16px;font-weight:700}
+.link-btn{display:block;margin:12px auto 0;color:var(--muted);text-decoration:underline;font-size:.88rem}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:12px 24px;border-radius:999px;z-index:100;transition:transform .35s;font-weight:500}
+.toast.show{transform:translate(-50%,0)}
+
+/* responsive */
+@media(max-width:960px){
+ .hero-in,.about-in,.news-in{grid-template-columns:1fr}
+ .hero-art{margin-top:20px}.foot-grid{grid-template-columns:1fr 1fr}
+ .burger{display:flex}
+ .links{position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:var(--cream);padding:8px 4% 18px;box-shadow:0 14px 20px rgba(60,20,10,.14);transform:translateY(-12px);opacity:0;visibility:hidden;transition:.3s}
+ .links.open{transform:none;opacity:1;visibility:visible}
+ .links a{padding:14px 0;border-bottom:1px solid var(--cream-d)}
+}
+@media(max-width:560px){
+ .section{padding:64px 0}.hero{padding:44px 0 80px}
+ .foot-grid{grid-template-columns:1fr}.tools{flex-direction:column;align-items:stretch}.search input{width:100%}
+ .nf{flex-direction:column;border-radius:22px;padding:10px}.nf input{padding:10px 14px}
+ .btn-dark.sm{display:none}.cta .btn{flex:1}.sticker{width:104px;height:104px;font-size:1.1rem}.float{font-size:2.4rem}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#home" class="logo" aria-label="Crispy Bite home"><span class="logo-mark">CB</span><span>Crispy<b>Bite</b></span></a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="#home">Home</a><a href="#menu">Menu</a><a href="#deals">Deals &amp; Offers</a><a href="#about">About Us</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-act">
+      <button class="icon-btn" id="cartBtn" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+        <span class="badge" id="badge">0</span>
+      </button>
+      <button class="btn btn-dark sm" id="signBtn">Sign In</button>
+      <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="pill">Hand-breaded since 1998</p>
+      <h1>It's finger<br>lickin' <span>good!</span></h1>
+      <p class="lead">Eleven spices, a double-dip breading and a pressure fryer that never rests. Crunch first, juice second, every single bite.</p>
+      <div class="cta">
+        <a href="#menu" class="btn btn-cream" id="orderNow">Order Now</a>
+        <a href="#menu" class="btn btn-ghost">Explore Menu</a>
+      </div>
+      <ul class="stats"><li><b>30 min</b> delivery promise</li><li><b>4.8/5</b> from 12,000 reviews</li><li><b>11</b> secret spices</li></ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="plate"><span class="big">🍗</span></div>
+      <span class="float f1">🍔</span><span class="float f2">🍟</span><span class="float f3">🥤</span>
+      <div class="sticker">Rs. 1,299<small>Bucket of 8</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="menu">
+  <div class="wrap">
+    <div class="head"><h2>Popular menu</h2><p>Pick your favourites and we'll have them hot at your door.</p></div>
+    <div class="tools">
+      <div class="filters" id="filters" role="tablist" aria-label="Menu categories">
+        <button class="chip active" data-cat="all">All</button>
+        <button class="chip" data-cat="burgers">Burgers</button>
+        <button class="chip" data-cat="chicken">Chicken</button>
+        <button class="chip" data-cat="sides">Sides</button>
+        <button class="chip" data-cat="drinks">Drinks</button>
+        <button class="chip" data-cat="meals">Meals</button>
+      </div>
+      <label class="search"><span class="sr">Search food</span><input type="search" id="search" placeholder="Search food…"></label>
+    </div>
+    <div class="grid" id="menuGrid"></div>
+    <p class="empty" id="empty" hidden>No food matches your search. Try another word or choose All.</p>
+  </div>
+</section>
+
+<section class="section deals" id="deals">
+  <div class="wrap">
+    <div class="head light"><h2>Special deals</h2><p>Bigger boxes, smaller prices. Limited-time offers.</p></div>
+    <div class="deal-grid" id="dealGrid"></div>
+  </div>
+</section>
+
+<section class="section" id="why">
+  <div class="wrap">
+    <div class="head"><h2>Why choose us</h2><p>Simple promises, kept every order.</p></div>
+    <div class="why-grid">
+      <article class="why"><span>🥬</span><h3>Freshly prepared</h3><p>Nothing sits under a lamp. Your order is breaded and fried when you place it.</p></article>
+      <article class="why"><span>⭐</span><h3>Premium ingredients</h3><p>Farm-sourced chicken, fresh buns and real potatoes, never frozen blocks.</p></article>
+      <article class="why"><span>🔥</span><h3>Crispy and delicious</h3><p>Double-dipped breading seals in the juice and gives the signature crunch.</p></article>
+      <article class="why"><span>🛵</span><h3>Fast delivery</h3><p>Hot at your door in 30 minutes or your next side is free.</p></article>
+      <article class="why"><span>💸</span><h3>Affordable prices</h3><p>Student meals from Rs. 590 and family boxes that feed six.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <div class="wrap about-in">
+    <div class="about-art" aria-hidden="true"><div class="ring"><span>👨‍🍳</span></div><span class="tag">Est. 1998</span></div>
+    <div>
+      <h2>Born in a tiny Peshawar kitchen</h2>
+      <p>Crispy Bite started with one pressure fryer and one family recipe. Our founder wanted chicken that stayed crunchy all the way home, so he spent two years perfecting the breading.</p>
+      <p>Today we serve thousands of plates a week, but every piece is still marinated overnight and hand-breaded in small batches.</p>
+      <a href="#contact" class="btn btn-red">Learn More</a>
+    </div>
+  </div>
+</section>
+
+<section class="section reviews" id="reviews">
+  <div class="wrap">
+    <div class="head"><h2>What our customers say</h2><p>Real words from real plates.</p></div>
+    <div class="rev-grid">
+      <blockquote class="rev"><div class="stars" aria-label="5 out of 5">★★★★★</div><p>The Zinger is unreal. Crunchy outside, juicy inside, and it arrived still hot.</p><footer>Ayesha Khan</footer></blockquote>
+      <blockquote class="rev"><div class="stars" aria-label="5 out of 5">★★★★★</div><p>We order the Family Bucket every Friday. Great value and the kids finish it all.</p><footer>Bilal Ahmed</footer></blockquote>
+      <blockquote class="rev"><div class="stars" aria-label="4 out of 5">★★★★☆</div><p>Student Meal is perfect for hostel life. Fast delivery and the fries are spot on.</p><footer>Hamza Yousafzai</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="news" id="newsletter">
+  <div class="wrap news-in">
+    <div><h2>Get deals before everyone else</h2><p>Join the list for weekly offers and a free Pepsi on your first order.</p></div>
+    <form id="newsForm" novalidate>
+      <div class="nf"><input type="email" id="email" placeholder="you@example.com" aria-label="Email address" required><button class="btn btn-dark" type="submit">Subscribe</button></div>
+      <p class="msg" id="newsMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer" id="contact">
+  <div class="wrap foot-grid">
+    <div><a href="#home" class="logo light"><span class="logo-mark">CB</span><span>Crispy<b>Bite</b></span></a><p>Hand-breaded fried chicken, juicy burgers and golden fries, made fresh and delivered fast.</p>
+      <div class="social"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="X">x</a><a href="#" aria-label="YouTube">yt</a></div></div>
+    <div><h4>Quick links</h4><a href="#home">Home</a><a href="#menu">Menu</a><a href="#deals">Deals &amp; Offers</a><a href="#about">About Us</a></div>
+    <div><h4>Contact</h4><p>University Road, Peshawar, Pakistan</p><p>+92 91 123 4567</p><p>hello@crispybite.pk</p></div>
+    <div><h4>Opening hours</h4><p>Mon – Thu: 11am – 12am</p><p>Fri – Sat: 11am – 2am</p><p>Sunday: 12pm – 12am</p></div>
+  </div>
+  <p class="copy">© 2026 Crispy Bite. All rights reserved. An original brand, not affiliated with any other restaurant.</p>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart" aria-hidden="true">
+  <div class="d-head"><h3>Your cart</h3><button class="icon-btn dark" id="closeCart" aria-label="Close cart">✕</button></div>
+  <div class="d-body" id="cartItems"></div>
+  <div class="d-foot"><div class="row"><span>Subtotal</span><b id="subtotal">Rs. 0</b></div><div class="row"><span>Delivery</span><b id="delivery">Rs. 0</b></div><div class="row total"><span>Total</span><b id="total">Rs. 0</b></div>
+    <button class="btn btn-red full" id="checkout">Checkout</button><button class="link-btn" id="clearCart">Clear cart</button></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+'use strict';
+const PRODUCTS=[
+ {id:1,name:'Zinger Burger',cat:'burgers',em:'🍔',price:690,desc:'Spicy crispy fillet, lettuce and creamy mayo in a toasted bun.'},
+ {id:2,name:'Crispy Chicken Bucket',cat:'chicken',em:'🍗',price:1499,desc:'Eight hand-breaded pieces, fried golden and served piping hot.'},
+ {id:3,name:'Chicken Wings',cat:'chicken',em:'🍖',price:550,desc:'Six smoky-hot wings with a sticky, crunchy glaze.'},
+ {id:4,name:'Chicken Strips',cat:'chicken',em:'🥢',price:620,desc:'Tender strips with a double crunch and a dip of your choice.'},
+ {id:5,name:'French Fries',cat:'sides',em:'🍟',price:290,desc:'Thin-cut, salted and fried until perfectly crisp.'},
+ {id:6,name:'Chicken Wrap',cat:'burgers',em:'🌯',price:450,desc:'Crispy chicken, crunchy slaw and garlic sauce in a warm tortilla.'},
+ {id:7,name:'Pepsi',cat:'drinks',em:'🥤',price:150,desc:'Ice-cold 500 ml bottle to wash down the crunch.'},
+ {id:8,name:'Family Meal',cat:'meals',em:'🍱',price:2299,desc:'12 pieces, 2 large fries, 4 buns and a 1.5 L drink for the table.'}
+];
+const DEALS=[
+ {id:101,name:'Family Bucket Deal',em:'🍗',off:30,now:2499,was:3570,desc:'12 pieces, 2 large fries, coleslaw and a 1.5 L drink.'},
+ {id:102,name:'Student Meal Deal',em:'🍔',off:25,now:590,was:790,desc:'Zinger burger, small fries and a Pepsi. Show your student card.'},
+ {id:103,name:'Friends Combo',em:'🍟',off:20,now:1799,was:2250,desc:'Four wings, two burgers, large fries and two drinks.'},
+ {id:104,name:'Weekend Special',em:'🥤',off:35,now:1999,was:3080,desc:'Bucket of 8, four buns and two drinks. Fri to Sun only.'}
+];
+const DELIVERY=150, FREE_OVER=2000;
+const $=s=>document.querySelector(s);
+const money=n=>'Rs. '+n.toLocaleString('en-PK');
+let cart=[];
+try{cart=JSON.parse(localStorage.getItem('cb-cart'))||[]}catch(e){cart=[]}
+let cat='all',query='';
+
+/* ---------- render menu & deals ---------- */
+function renderMenu(){
+  const list=PRODUCTS.filter(p=>(cat==='all'||p.cat===cat)&&(p.name+' '+p.desc).toLowerCase().includes(query));
+  $('#menuGrid').innerHTML=list.map(p=>`
+    <article class="card"><div class="pic" aria-hidden="true"><span>${p.em}</span></div>
+    <div class="card-b"><h3>${p.name}</h3><p>${p.desc}</p>
+    <div class="buy"><span class="price">${money(p.price)}</span><button class="add" data-add="${p.id}">Add to Cart</button></div></div></article>`).join('');
+  $('#empty').hidden=list.length>0;
+}
+function renderDeals(){
+  $('#dealGrid').innerHTML=DEALS.map(d=>`
+    <article class="deal"><span class="off">${d.off}% OFF</span><span class="em" aria-hidden="true">${d.em}</span>
+    <h3>${d.name}</h3><p>${d.desc}</p><div><span class="now">${money(d.now)}</span><span class="was">${money(d.was)}</span></div>
+    <button class="add" data-add="${d.id}">Add Deal to Cart</button></article>`).join('');
+}
+const find=id=>PRODUCTS.concat(DEALS).find(x=>x.id===id);
+const priceOf=x=>x.now??x.price;
+
+/* ---------- cart ---------- */
+function save(){try{localStorage.setItem('cb-cart',JSON.stringify(cart))}catch(e){}}
+function addToCart(id){
+  const it=cart.find(c=>c.id===id);
+  it?it.qty++:cart.push({id,qty:1});
+  update();toast(find(id).name+' added to cart');
+}
+function change(id,d){
+  const it=cart.find(c=>c.id===id);if(!it)return;
+  it.qty+=d;if(it.qty<=0)cart=cart.filter(c=>c.id!==id);update();
+}
+function update(){
+  const count=cart.reduce((s,c)=>s+c.qty,0);
+  const sub=cart.reduce((s,c)=>s+priceOf(find(c.id))*c.qty,0);
+  const del=!cart.length||sub>=FREE_OVER?0:DELIVERY;
+  const b=$('#badge');b.textContent=count;b.classList.add('pop');setTimeout(()=>b.classList.remove('pop'),250);
+  $('#subtotal').textContent=money(sub);$('#delivery').textContent=del?money(del):'Free';$('#total').textContent=money(sub+del);
+  $('#cartItems').innerHTML=cart.length?cart.map(c=>{const p=find(c.id);return `
+    <div class="ci"><div class="em" aria-hidden="true">${p.em}</div>
+    <div><h4>${p.name}</h4><small>${money(priceOf(p)*c.qty)}</small>
+    <div class="qty"><button data-dec="${c.id}" aria-label="Decrease quantity">−</button><span>${c.qty}</span><button data-inc="${c.id}" aria-label="Increase quantity">+</button></div></div>
+    <button class="rm" data-rm="${c.id}">Remove</button></div>`}).join('')
+    :'<div class="c-empty"><span>🛒</span>Your cart is empty.<br>Add something crispy from the menu.</div>';
+  save();
+}
+function openCart(o){
+  $('#drawer').classList.toggle('open',o);$('#overlay').classList.toggle('show',o);
+  $('#drawer').setAttribute('aria-hidden',!o);document.body.style.overflow=o?'hidden':'';
+}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2000)}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-add]');if(a)return addToCart(+a.dataset.add);
+  const i=e.target.closest('[data-inc]');if(i)return change(+i.dataset.inc,1);
+  const d=e.target.closest('[data-dec]');if(d)return change(+d.dataset.dec,-1);
+  const r=e.target.closest('[data-rm]');if(r){cart=cart.filter(c=>c.id!==+r.dataset.rm);update()}
+});
+$('#filters').addEventListener('click',e=>{
+  const c=e.target.closest('.chip');if(!c)return;
+  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));c.classList.add('active');
+  cat=c.dataset.cat;renderMenu();
+});
+$('#search').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();renderMenu()});
+$('#cartBtn').onclick=()=>openCart(true);$('#closeCart').onclick=()=>openCart(false);$('#overlay').onclick=()=>openCart(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')openCart(false)});
+$('#clearCart').onclick=()=>{cart=[];update()};
+$('#checkout').onclick=()=>{
+  if(!cart.length)return toast('Add something to your cart first');
+  cart=[];update();openCart(false);toast('Order placed! Your food is on its way 🛵');
+};
+$('#signBtn').onclick=()=>toast('Sign in is coming soon');
+
+const burger=$('#burger'),links=$('#links');
+function menu(o){links.classList.toggle('open',o);burger.classList.toggle('open',o);burger.setAttribute('aria-expanded',o)}
+burger.onclick=()=>menu(!links.classList.contains('open'));
+links.addEventListener('click',e=>{if(e.target.tagName==='A')menu(false)});
+
+$('#newsForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=$('#email').value.trim(),m=$('#newsMsg');
+  const ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  m.className='msg'+(ok?'':' err');
+  m.textContent=ok?'You\'re in! Check your inbox for your free Pepsi code.':v?'That email doesn\'t look right. Use a format like name@example.com.':'Enter your email address to subscribe.';
+  if(ok)e.target.reset();
+});
+
+/* sticky shadow + active link + reveal on scroll */
+const nav=$('#nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10),{passive:true});
+const secs=[...document.querySelectorAll('main section[id]')];
+const spy=new IntersectionObserver(es=>es.forEach(en=>{
+  if(en.isIntersecting)document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id));
+}),{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>spy.observe(s));
+const rv=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');rv.unobserve(en.target)}}),{threshold:.12});
+document.querySelectorAll('.head,.why,.rev,.about-in>*,.news-in>*').forEach(el=>{el.classList.add('reveal');rv.observe(el)});
+
+renderMenu();renderDeals();update();
+</script>
+</body>
+</html>
